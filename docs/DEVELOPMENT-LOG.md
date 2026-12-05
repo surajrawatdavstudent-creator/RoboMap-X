@@ -1,5 +1,13 @@
 # Development log
 
+## 2026-12-05 — MPU-6050 scan attempt 1 stalled
+
+- **Objective:** Detect the MPU-6050 on the Arduino I²C bus.
+- **Work completed:** Uploaded and opened the RoboMap X I²C scanner on COM4.
+- **Observed result:** Serial Monitor printed the scanner heading and `Scanning...`, but no device address or scan-completion message appeared.
+- **Issue/limitation:** The I²C transaction appears to have stalled. Wiring evidence was not supplied with the output, so the cause cannot yet be isolated. The module is not classified as faulty.
+- **Next step:** Disconnect USB and inspect a clear photograph of VCC→3.3V, GND→GND, SCL→A5 and SDA→A4 before powering again.
+
 ## 2026-12-05 — Checkpoint 02 started: MPU-6050 I²C detection
 
 - **Objective:** Determine whether the MPU-6050 responds over I²C before calibration or integration.
