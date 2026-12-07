@@ -15,6 +15,22 @@ Develop a motor-free robotics prototype that combines ultrasonic range measureme
 - Dynamic replanning is a stretch goal, not an implemented feature.
 - Verify the module's electrical compatibility before wiring.
 
+## Proposed hardware upgrade — pending component availability
+
+The original manual-scanning prototype remains the baseline. A second phase is proposed to extend it into a mobile, wireless mapping and path-planning platform. None of the upgraded hardware or capabilities is claimed as acquired, integrated or tested.
+
+| Requested component | Quantity | Proposed role |
+|---|---:|---|
+| ESP32 development board (ESP32-S3 preferred; LILYGO board with display is welcome) | 1 | Wireless telemetry, sensor acquisition and onboard control |
+| MPU-6050 IMU breakout | 1 | Replacement module for relative heading and motion sensing |
+| Metal-gear micro servo (MG90S or equivalent) | 1 | Controlled range-sensor scanning |
+| Low-voltage DC geared motors with quadrature encoders and pre-soldered leads (matched pair) | 2 | Differential drive and wheel odometry |
+| TB6612FNG dual motor-driver breakout or equivalent matched to motor stall current | 1 | Efficient bidirectional motor control |
+| VL53L1X time-of-flight distance sensor breakout | 1 | Narrow-field range measurements and comparison with ultrasonic readings |
+| Compatible low-voltage power system (AA NiMH pack/holder and suitable regulated supply) | 1 set | Dependable motor and logic power; sized to actual hardware |
+
+**Proposed validation:** independently test each module, calibrate scan angles and distance sensing, measure encoder odometry and IMU drift, fuse heading and wheel measurements, compare range-sensor errors, and evaluate occupancy-grid accuracy and A* routes before attempting low-speed physical navigation in a controlled indoor test area. The existing HC-SR04 and laptop can remain useful in the upgraded design. Confirm module voltage compatibility, motor stall current, regulated power rails and mechanical fit before integration. Do not connect 5 V signals directly to ESP32 GPIO; use appropriate level shifting and separate suitable motor/servo power with a common ground.
+
 ## Milestones
 - [ ] Independent sensor tests
 - [ ] Distance and orientation calibration
